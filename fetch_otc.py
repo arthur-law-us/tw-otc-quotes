@@ -14,11 +14,13 @@ if os.path.exists("otc.csv"):
                 prices[parts[0]] = parts[1]
 
 start_date = (datetime.now() - timedelta(days=10)).strftime("%Y-%m-%d")
-url_prefix = "https://api." + "https://finmindtrade.com" + start_date + "&data_id="
+domain = "https://finmindtrade.com"
+path = f"/api/v4/data?dataset=TaiwanStockPrice&start_date={start_date}&data_id="
 
 for c in codes:
     try:
-        req = urllib.request.Request(url_prefix + c, headers={"User-Agent": "Mozilla/5.0"})
+        full_url = "https://" + domain + path + c
+        req = urllib.request.Request(full_url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=20) as res:
             data = json.loads(res.read().decode("utf-8"))
             if data.get("data"):
