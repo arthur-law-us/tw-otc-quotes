@@ -1,0 +1,23 @@
+name: Daily OTC Stock Price
+
+on:
+  schedule:
+    - cron: '40 6 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Python script
+        run: python fetch_otc.py
+      - name: Commit and push otc.csv
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@https://github.com"
+          git add otc.csv
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update OTC prices" && git push)
