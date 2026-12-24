@@ -14,7 +14,7 @@ if os.path.exists("otc.csv"):
                 rows[parts[0]] = line.strip()
 
 start_date = (datetime.now() - timedelta(days=180)).strftime("%Y-%m-%d")
-domain = "".join(["api", ".", "finmindtrade", ".", "com"])
+domain = ".".join(["api", "finmindtrade", "com"])
 path = f"/api/v4/data?dataset=TaiwanStockPrice&start_date={start_date}&data_id="
 
 for c in codes:
